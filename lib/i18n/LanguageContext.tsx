@@ -1,0 +1,52 @@
+"use client";
+
+import { createContext, useContext, useEffect, useState, ReactNode } from "react";
+import { dictionaries, Locale, Dictionary } from "./dictionaries";
+
+type LanguageContextValue = {
+  locale: Locale;
+  setLocale: (locale: Locale) => void;
+  toggleLocale: () => void;
+  t: Dictionary;
+};
+
+const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+
+const STORAGE_KEY = "portfolio-locale";
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const [locale, setLocaleState] = useState<Locale>("es");
+
+  useEffect(() => {
+    const stored = window.localStorage.getItem(STORAGE_KEY) as Locale | null;
+    if (stored === "es" || stored === "en") {
+      setLocaleState(stored);
+      return;
+    }
+    const browserLang = navigator.language?.slice(0, 2);
+    if (browserLang === "en") {
+      setLocaleState("en");
+    }
+  }, []);
+
+  const setLocale = (next: Locale) => {
+    setLocaleState(next);
+    window.localStorage.setItem(STORAGE_KEY, next);
+  };
+
+  const toggleLocale = () => setLocale(locale === "es" ? "en" : "es");
+
+  return (
+    <LanguageContext.Provider
+      value={{ locale, setLocale, toggleLocale, t: dictionaries[locale] }}
+    >
+      {children}
+    </LanguageContext.Provider>
+  );
+}
+
+export function useLanguage() {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) throw new Error("useLanguage must be used within LanguageProvider");
+  return ctx;
+}
