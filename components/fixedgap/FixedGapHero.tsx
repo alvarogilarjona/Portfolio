@@ -7,7 +7,7 @@ import { useLanguage } from "@/lib/i18n/LanguageContext";
 import LandmarkNetwork from "../LandmarkNetwork";
 
 export default function FixedGapHero() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
   const p = t.fixedgapPage;
 
   return (
@@ -48,7 +48,7 @@ export default function FixedGapHero() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 font-medium text-sm text-white hover:bg-accent-soft hover:text-background transition-colors"
             >
-              {t.locale === "es" ? "Visitar fixedgap.com" : "Visit fixedgap.com"}
+              {locale === "es" ? "Visitar fixedgap.com" : "Visit fixedgap.com"}
               <ExternalLink size={14} />
             </a>
             <p className="text-sm text-coral font-medium">{p.role}</p>

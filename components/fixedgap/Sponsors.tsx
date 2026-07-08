@@ -18,14 +18,14 @@ const sponsors = [
 ];
 
 export default function Sponsors() {
-  const { t } = useLanguage();
+  const { locale } = useLanguage();
 
   return (
     <section className="border-b border-border">
       <div className="max-w-6xl mx-auto px-6 py-24 lg:py-32">
         <Reveal>
           <h2 className="font-display font-semibold text-2xl sm:text-3xl text-center mb-12">
-            {t.locale === "es" ? "Apoyado por" : "Supported by"}
+            {locale === "es" ? "Apoyado por" : "Supported by"}
           </h2>
         </Reveal>
 
